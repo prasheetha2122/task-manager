@@ -13,6 +13,7 @@ const client = new MongoClient(process.env.MONGODB_URI);
 
 app.use(express.json());
 app.use(express.static(__dirname));
+app.set("trust proxy", 1);
 
 async function startServer() {
     await client.connect();
